@@ -33,6 +33,6 @@
     "mocha": "^12.0.3",
     "nodemon": "^2.0.22",
     "sinon": "^15.2.0",
-    "supertest": "^7.3.0"
+    "supertest": "^7.3.2"
   }
 }

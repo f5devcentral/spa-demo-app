@@ -45,6 +45,32 @@ jobs:
       - name: Run All Node.js Tests
         run: cd ${{ matrix.subproject }} && npm run test:unit
 
+  lint:
+    name: "spa lint on Node.js v26"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CYPRESS_INSTALL_BINARY: "0"
+    steps:
+      - uses: actions/setup-node@v3
+        with:
+          node-version: "26"
+
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: "Cache npm"
+        uses: actions/cache@v3
+        with:
+          path: ~/.npm
+          key: lint-${{ runner.os }}-node-v26-${{ hashFiles('spa/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: cd spa && npm ci
+
+      - name: Run Lint
+        run: cd spa && npm run lint:check
+
   e2e:
     name: "spa end-to-end test on Node.js v26"
     runs-on: ubuntu-latest

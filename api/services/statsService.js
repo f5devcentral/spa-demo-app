@@ -38,10 +38,7 @@ const statsService = {
 async function getMongoDbConnection() {
     const mongoEndpoint = `mongodb://${locatorService.getService("database").url}:27017`
     console.log(`Connecting to MongoDB at ${mongoEndpoint}`)
-    return await MongoClient.connect(
-        mongoEndpoint,
-        { useNewUrlParser: true, useUnifiedTopology: true }
-    )
+    return await MongoClient.connect(mongoEndpoint)
 }
 
 export default statsService

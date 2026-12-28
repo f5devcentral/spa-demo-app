@@ -44,10 +44,7 @@ const checkoutService = {
 async function getMongoDbConnection(mongoUrl) {
   const mongoEndpoint = `mongodb://${mongoUrl}:27017`
   console.log(`Connecting to MongoDB at ${mongoEndpoint}`)
-  return await MongoClient.connect(
-    mongoEndpoint,
-    { useNewUrlParser: true, useUnifiedTopology: true }
-  )
+  return await MongoClient.connect(mongoEndpoint)
 }
 
 export default checkoutService

@@ -8,6 +8,7 @@ jobs:
     name: "${{ matrix.subproject }} subproject test on Node.js v${{ matrix.node }}"
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         subproject:
           - api
@@ -16,7 +17,7 @@ jobs:
           - checkout
           - spa
         node:
-          - 18
+          - 24
     steps:
       - uses: actions/setup-node@v3
         with:

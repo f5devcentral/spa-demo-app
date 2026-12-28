@@ -22,7 +22,7 @@ jobs:
           - checkout
           - spa
         node:
-          - 24
+          - 26
     steps:
       - uses: actions/setup-node@v3
         with:
@@ -44,3 +44,32 @@ jobs:
 
       - name: Run All Node.js Tests
         run: cd ${{ matrix.subproject }} && npm run test:unit
+
+  e2e:
+    name: "spa end-to-end test on Node.js v26"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v3
+        with:
+          node-version: "26"
+
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: "Cache npm and Cypress"
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/Cypress
+          key: e2e-${{ runner.os }}-node-v26-${{ hashFiles('spa/package-lock.json') }}
+
+      - name: Install Dependencies
+        run: cd spa && npm ci && npx cypress install
+
+      - name: Build
+        run: cd spa && npm run build
+
+      - name: Run Cypress Tests
+        run: cd spa && npm run test:e2e:ci

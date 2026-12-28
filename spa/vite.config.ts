@@ -24,7 +24,7 @@ export default defineConfig({
     environment: "jsdom",
     coverage: {
       provider: "istanbul",
-      all: true,
+      include: ["src/**/*.{ts,vue}"],
       reporter: ["text", "json", "html", "lcov"],
     },
   },

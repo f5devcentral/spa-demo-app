@@ -24,8 +24,8 @@ import { CopyDocument } from "@element-plus/icons-vue"
 
 const { instance, inProgress } = useMsal()
 
-let dialogOpen = ref(false)
-let jwtToken = ref("")
+const dialogOpen = ref(false)
+const jwtToken = ref("")
 
 const getJwt = async () => {
   const tokenResponse = await instance

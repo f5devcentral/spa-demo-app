@@ -4,7 +4,7 @@ FROM node:26-alpine AS base
 WORKDIR /app
 
 # --------- Builder ---------
-FROM base as builder
+FROM base AS builder
 
 COPY package*.json ./
 
@@ -16,7 +16,7 @@ COPY ./assets ./assets
 RUN npm prune --production 
 
 # --------- Release ---------
-FROM base as release
+FROM base AS release
 
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/ ./

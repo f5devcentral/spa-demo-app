@@ -4,7 +4,7 @@ FROM node:26-alpine AS base
 WORKDIR /app
 
 # --------- Builder ---------
-FROM base as builder
+FROM base AS builder
 
 COPY ./ ./
 
@@ -19,7 +19,7 @@ ENV VITE_APP_GLOBAL_COLOR $VITE_APP_GLOBAL_COLOR
 RUN npm run build
 
 # --------- Release ---------
-FROM nginxinc/nginx-unprivileged:stable-alpine as release
+FROM nginx/nginx-unprivileged:stable-alpine AS release
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY --from=builder /app/nginx.conf /etc/nginx/nginx.conf

@@ -23,6 +23,27 @@ updates:
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: /checkout
+    schedule:
+      interval: weekly
+      day: monday
+      time: "00:00"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - "dependencies"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: npm
     directory: /inventory
     schedule:
@@ -34,6 +55,11 @@ updates:
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: npm
     directory: /recommendations
     schedule:
@@ -45,6 +71,11 @@ updates:
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: npm
     directory: /spa
     schedule:
@@ -56,3 +87,8 @@ updates:
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"

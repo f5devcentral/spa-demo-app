@@ -61,8 +61,10 @@ The Product detail page contains the recommendations and inventory microservices
 ## Deploy
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+Then open http://localhost:8081, or http://localhost:8082 for the dark version. Both forward API and image requests to the other services, using *./spa/nginx.compose.conf*.
 
 ## Development
 
@@ -133,7 +135,7 @@ Then start your front-end or back-end as shown above.
 
 ### NGINX
 
-To host the Brewz app, you will need a proxy such as NGINX to route the SPA requests to the correct upstream service. The following NGINX conf will accomplish this:
+To host the Brewz app outside Docker Compose, you will need a proxy such as NGINX to route the SPA requests to the correct upstream service. The following NGINX conf will accomplish this:
 
   ```nginx
   server {

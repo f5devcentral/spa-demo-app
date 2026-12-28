@@ -1,20 +1,22 @@
 # Build steps for monolith vm
 
-Create Ubuntu 20.04 VM, 2 CPU, 4 GB RAM, 20 GB storage
+Create Ubuntu 24.04 VM, 2 CPU, 4 GB RAM, 20 GB storage
 
 ### Docker
 
-https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+https://docs.docker.com/engine/install/ubuntu/
 
 Install Docker
 
 ```shell
 sudo apt-get update && sudo apt-get upgrade -y
-sudo apt install -y net-tools apt-transport-https ca-certificates curl software-properties-common jq
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
-sudo apt-cache policy docker-ce
-sudo apt install -y docker-ce docker-compose
+sudo apt-get install -y net-tools ca-certificates curl git jq
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable" | sudo tee /etc/apt/sources.list.d/docker.list
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo usermod -aG docker ${USER}
 sudo su - ${USER}
 ```
@@ -22,19 +24,18 @@ sudo su - ${USER}
 Build "Monolithic" Docker container
 
 Run Docker containers
-```
 
 ```shell
 git clone https://github.com/f5devcentral/spa-demo-app.git
 cd spa-demo-app
-docker-compose up -d
+docker compose up -d --build
 ```
 
 
-Set up an NGINX Proxy in a docker container to create a proxy for the UDF Access method:
+Set up an NGINX Proxy in a docker container to create a proxy for the UDF Access method. It sends everything to the `spa` container, which forwards API and image requests to the other services:
 
 ```shell
-mkdir ~/nginx-proxy && cd nginx-proxy
+mkdir ~/nginx-proxy && cd ~/nginx-proxy
 
 cat <<'EOF' > proxy.conf
 user www-data;
@@ -51,20 +52,10 @@ http {
         server 10.1.1.4:8081;
     }
 
-    upstream api {
-        server 10.1.1.4:8000;
-    }
-
     server {
         listen 80;
         location / {
             proxy_pass http://spa;
-        }
-        location /images {
-            proxy_pass http://api/images;
-        }
-        location /api {
-            proxy_pass http://api;
         }
     }
 }

@@ -21,7 +21,7 @@ describe("Store", () => {
       })
       cy.intercept("GET", "/api/inventory", [{ id: "123", quantity: 7 }])
       cy.intercept("GET", "/api/recommendations/*", [products[1]])
-      cy.intercept("GET", "/api/users/12345/cart", req => req.reply(cart()))
+      cy.intercept("GET", "/api/users/12345/cart", req => req.reply(cart())).as("getCart")
       cy.intercept("POST", "/api/users/12345/cart", req => {
         cartIds.push(req.body.productId)
         req.reply(cart())
@@ -68,6 +68,8 @@ describe("Store", () => {
 
   it("adds an item to the cart", () => {
     cy.visit("/products/345")
+    // The button shows before the cart loads, so wait to avoid clicking too early.
+    cy.wait("@getCart")
     cy.contains("#add-to-cart", "Add to Cart").click()
     cy.wait("@addToCart").its("request.body").should("deep.equal", { productId: "345" })
     cy.contains("#add-to-cart", "Successfully added item to cart!")

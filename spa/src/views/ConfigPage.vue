@@ -81,7 +81,7 @@ import { loadStorage, saveStorage } from "@/utils/Storage"
 const updateForm = (input: string, value: string | boolean) => {
   form[input] = value
 
-  let storedForm = loadStorage() // extract stored form
+  const storedForm = loadStorage() // extract stored form
   storedForm[input] = value // store new value
   saveStorage(storedForm) // save changes into localStorage
 }

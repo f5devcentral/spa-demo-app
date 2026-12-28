@@ -22,7 +22,7 @@ jobs:
           - checkout
           - spa
         node:
-          - 24
+          - 26
     steps:
       - uses: actions/setup-node@v3
         with:

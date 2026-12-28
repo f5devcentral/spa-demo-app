@@ -1,0 +1,26 @@
+[
+  {
+    "id": "123",
+    "name": "Test Pale Ale",
+    "price": "10.00",
+    "description": "A pale ale used in tests.",
+    "imageUrl": "/images/pale-ale.png",
+    "averageRating": "4.5"
+  },
+  {
+    "id": "234",
+    "name": "Test Stout",
+    "price": "12.50",
+    "description": "A stout used in tests.",
+    "imageUrl": "/images/stout.png",
+    "averageRating": "4.0"
+  },
+  {
+    "id": "345",
+    "name": "Test Lager",
+    "price": "8.25",
+    "description": "A lager used in tests.",
+    "imageUrl": "/images/lager.png",
+    "averageRating": "3.5"
+  }
+]
